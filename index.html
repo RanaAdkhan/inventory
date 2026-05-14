@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>📚 مکتبہ دارالتقویٰ - انوینٹری</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #3b2f2f;
+  color: white;
+  padding: 20px;
+}
+h1, h2 { text-align: center; }
+
+.container {
+  background: #4e3b3b;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+input, select, button {
+  padding: 8px;
+  margin: 5px;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  background: #d4a373;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #aaa;
+  padding: 8px;
+  text-align: center;
+}
+
+.top-bar {
+  text-align:center;
+  margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 مکتبہ دارالتقویٰ / انوینٹری</h1>
+
+<div class="top-bar">
+📞 WhatsApp: 03047809156 <br>
+📊 اس وقت ہمارے پاس کل کتابیں: <span id="totalBooks">0</span>
+</div>
+
+<button onclick="goBack()">⬅ واپس جائیں</button>
+
+<!-- BOOK SECTION -->
+<div class="container">
+<h2>📘 کتب شامل کریں</h2>
+
+<input id="bookName" placeholder="کتاب کا نام">
+<input id="bookQty" type="number" placeholder="تعداد">
+
+<input id="inPerson" placeholder="داخل کرنے والا نام لازمی">
+
+<button onclick="addBook()">شامل کریں</button>
+
+<table id="bookTable">
+<tr>
+<th>نمبر</th>
+<th>کتاب</th>
+<th>تعداد</th>
+<th>داخل کرنے والا</th>
+</tr>
+</table>
+</div>
+
+<!-- ELECTRONICS -->
+<div class="container">
+<h2>💻 موبائل / لیپ ٹاپ وغیرہ</h2>
+
+<input id="itemName" placeholder="نام">
+<input id="itemQty" type="number" placeholder="تعداد">
+
+<select id="condition">
+<option>صحیح</option>
+<option>خراب</option>
+</select>
+
+<input id="outPerson" placeholder="نکالنے والا نام لازمی">
+
+<button onclick="addItem()">ریکارڈ کریں</button>
+
+<table id="itemTable">
+<tr>
+<th>نمبر</th>
+<th>نام</th>
+<th>تعداد</th>
+<th>کیفیت</th>
+<th>نکالنے والا</th>
+</tr>
+</table>
+</div>
+
+<script>
+
+let books = [];
+let items = [];
+
+// BACK BUTTON
+function goBack(){
+  alert("یہ بیک بٹن ہے (اگر چاہو تو history.back() بھی لگا سکتے ہو)");
+}
+
+// 📘 Add Book
+function addBook() {
+  let name = document.getElementById("bookName").value;
+  let qty = parseInt(document.getElementById("bookQty").value);
+  let person = document.getElementById("inPerson").value;
+
+  if (!name || qty <= 0 || !person) {
+    alert("نام لازمی لکھیں ❌");
+    return;
+  }
+
+  books.push({name, qty, person});
+  displayBooks();
+}
+
+// 💻 Add Item
+function addItem() {
+  let name = document.getElementById("itemName").value;
+  let qty = parseInt(document.getElementById("itemQty").value);
+  let condition = document.getElementById("condition").value;
+  let person = document.getElementById("outPerson").value;
+
+  if (!name || qty <= 0 || !person) {
+    alert("نام لازمی لکھیں ❌");
+    return;
+  }
+
+  items.push({name, qty, condition, person});
+  displayItems();
+}
+
+// 📘 Display Books
+function displayBooks() {
+  let table = document.getElementById("bookTable");
+
+  table.innerHTML = `
+  <tr>
+  <th>نمبر</th>
+  <th>کتاب</th>
+  <th>تعداد</th>
+  <th>داخل کرنے والا</th>
+  </tr>`;
+
+  let total = 0;
+
+  books.forEach((b, i) => {
+    total += b.qty;
+
+    table.innerHTML += `
+    <tr>
+    <td>${i+1}</td>
+    <td>${b.name}</td>
+    <td>${b.qty}</td>
+    <td>${b.person}</td>
+    </tr>`;
+  });
+
+  document.getElementById("totalBooks").innerText = total;
+}
+
+// 💻 Display Items
+function displayItems() {
+  let table = document.getElementById("itemTable");
+
+  table.innerHTML = `
+  <tr>
+  <th>نمبر</th>
+  <th>نام</th>
+  <th>تعداد</th>
+  <th>کیفیت</th>
+  <th>نکالنے والا</th>
+  </tr>`;
+
+  items.forEach((i, index) => {
+    table.innerHTML += `
+    <tr>
+    <td>${index+1}</td>
+    <td>${i.name}</td>
+    <td>${i.qty}</td>
+    <td>${i.condition}</td>
+    <td>${i.person}</td>
+    </tr>`;
+  });
+}
+
+</script>
+
+</body>
+</html>
